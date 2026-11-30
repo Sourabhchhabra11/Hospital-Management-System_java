@@ -1,0 +1,45 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: page('Medicine Inventory', ~{::content})}">
+<th:block th:fragment="content">
+<div class="container mt-4">
+
+<th:block th:if="${!#lists.isEmpty(messages)}"><th:block th:each="flash, flashStat : ${messages}">
+<div th:class="|alert alert-${flash.category} alert-dismissible fade show|" role="alert">
+  <th:block th:text="${flash.message}"></th:block>
+  <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+</div>
+</th:block></th:block>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Medicine Inventory</h3>
+  <a href="/medicines/add" class="btn btn-dark">+ Add Medicine</a>
+</div>
+<table class="table table-bordered table-hover">
+  <thead class="thead-dark">
+    <tr><th>ID</th><th>Name</th><th>Category</th><th>Qty</th><th>Unit Price (₹)</th><th>Reorder Level</th><th>Stock</th></tr>
+  </thead>
+  <tbody>
+  <th:block th:each="m, mStat : ${medicines}">
+  <tr>
+    <td><th:block th:text="${m.med_id}"></th:block></td>
+    <td><th:block th:text="${m.name}"></th:block></td>
+    <td><th:block th:text="${m.category}"></th:block></td>
+    <td><th:block th:text="${m.quantity}"></th:block></td>
+    <td><th:block th:text="${m.unit_price}"></th:block></td>
+    <td><th:block th:text="${m.reorder_level}"></th:block></td>
+    <td>
+      <th:block th:if="${m.quantity &lt;= m.reorder_level}">
+        <span class="badge badge-danger">Low Stock</span>
+      </th:block><th:block th:if="${!((m.quantity &lt;= m.reorder_level))}">
+        <span class="badge badge-success">In Stock</span>
+      </th:block>
+    </td>
+  </tr>
+  </th:block><th:block th:if="${#lists.isEmpty(medicines)}">
+  <tr><td colspan="7" class="text-center text-muted">No medicines added yet.</td></tr>
+  </th:block>
+  </tbody>
+</table>
+</div>
+</th:block>
+</html>

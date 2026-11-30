@@ -1,0 +1,58 @@
+server:
+  port: ${PORT:5000}
+  tomcat:
+    max-http-form-post-size: -1
+    max-swallow-size: -1
+  error:
+    whitelabel:
+      enabled: false
+spring:
+  application:
+    name: hms
+  datasource:
+    url: ${HMS_JDBC_URL:jdbc:mysql://localhost/hmdbms_final}
+    username: ${HMS_DB_USERNAME:root}
+    password: ${HMS_DB_PASSWORD:}
+    hikari:
+      initialization-fail-timeout: -1
+  jpa:
+    database-platform: ${HMS_HIBERNATE_DIALECT:org.hibernate.dialect.MySQLDialect}
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    open-in-view: true
+    properties:
+      hibernate:
+        globally_quoted_identifiers: true
+        boot.allow_jdbc_metadata_access: false
+  sql:
+    init:
+      mode: never
+  thymeleaf:
+    cache: true
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 12h
+          cache-public: true
+      static-locations: classpath:/static/
+  mvc:
+    static-path-pattern: /static/**
+  servlet:
+    multipart:
+      max-file-size: -1
+      max-request-size: -1
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.starttls.required: true
+hms:
+  session-secret: ${SESSION_SECRET:hmsprojects}
+  session-cookie-secure: false

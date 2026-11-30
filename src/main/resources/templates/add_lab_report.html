@@ -1,0 +1,52 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: page('Add Lab Report', ~{::content})}">
+<th:block th:fragment="content">
+<div class="container mt-4">
+
+<th:block th:if="${!#lists.isEmpty(messages)}"><th:block th:each="flash, flashStat : ${messages}">
+<div th:class="|alert alert-${flash.category} alert-dismissible fade show|" role="alert">
+  <th:block th:text="${flash.message}"></th:block>
+  <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+</div>
+</th:block></th:block>
+
+<div class="row">
+<div class="col-md-3"></div>
+<div class="col-md-6">
+<h4 class="text-center text-white bg-dark p-2">Add Lab Report</h4><br>
+<form action="/labreports/add" method="POST" class="jumbotron">
+  <div class="form-group">
+    <label>Patient</label>
+    <select name="patient_id" class="form-control" required>
+      <option value="">-- Select Patient --</option>
+      <th:block th:each="p, pStat : ${patients}">
+      <option th:value="${p.pid}"><th:block th:text="${p.name}"></th:block> (<th:block th:text="${p.email}"></th:block>)</option>
+      </th:block>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Test</label>
+    <select name="test_id" class="form-control" required>
+      <option value="">-- Select Test --</option>
+      <th:block th:each="t, tStat : ${tests}">
+      <option th:value="${t.test_id}"><th:block th:text="${t.test_name}"></th:block></option>
+      </th:block>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Result</label>
+    <textarea name="result" class="form-control" rows="3" placeholder="Enter test result..." required></textarea>
+  </div>
+  <div class="form-group">
+    <label>Report Date</label>
+    <input type="date" name="report_date" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-dark btn-block">Save Report</button>
+  <a href="/labreports" class="btn btn-secondary btn-block mt-2">Cancel</a>
+</form>
+</div>
+<div class="col-md-3"></div>
+</div>
+</div>
+</th:block>
+</html>

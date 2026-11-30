@@ -1,0 +1,45 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: page('Bill Receipt', ~{::content})}">
+<th:block th:fragment="content">
+<div class="container mt-4">
+
+<th:block th:if="${!#lists.isEmpty(messages)}"><th:block th:each="flash, flashStat : ${messages}">
+<div th:class="|alert alert-${flash.category} alert-dismissible fade show|" role="alert">
+  <th:block th:text="${flash.message}"></th:block>
+  <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+</div>
+</th:block></th:block>
+
+<div class="row">
+<div class="col-md-3"></div>
+<div class="col-md-6">
+  <div class="card">
+    <div class="card-header bg-dark text-white">
+      <h5 class="mb-0">Bill Receipt &nbsp;#<th:block th:text="${bill.bill_id}"></th:block></h5>
+    </div>
+    <div class="card-body">
+      <p class="mb-1"><strong>Patient Name:</strong> <th:block th:text="${bill.patient.name}"></th:block></p>
+      <p class="mb-3"><strong>Email:</strong> <th:block th:text="${bill.patient.email}"></th:block></p>
+      <hr>
+      <table class="table table-sm">
+        <tr><td>Consultation Fee</td><td class="text-right">₹ <th:block th:text="${bill.consult_fee}"></th:block></td></tr>
+        <tr><td>Bed Charge</td><td class="text-right">₹ <th:block th:text="${bill.bed_charge}"></th:block></td></tr>
+        <tr><td>Medicine Charge</td><td class="text-right">₹ <th:block th:text="${bill.med_charge}"></th:block></td></tr>
+        <tr><td>Lab Charge</td><td class="text-right">₹ <th:block th:text="${bill.lab_charge}"></th:block></td></tr>
+        <tr class="thead-dark">
+          <td><strong>Total Amount</strong></td>
+          <td class="text-right"><strong>₹ <th:block th:text="${bill.total}"></th:block></strong></td>
+        </tr>
+      </table>
+    </div>
+    <div class="card-footer">
+      <a href="/bills" class="btn btn-secondary">← Back to Bills</a>
+      <button onclick="window.print()" class="btn btn-dark float-right">🖨 Print</button>
+    </div>
+  </div>
+</div>
+<div class="col-md-3"></div>
+</div>
+</div>
+</th:block>
+</html>

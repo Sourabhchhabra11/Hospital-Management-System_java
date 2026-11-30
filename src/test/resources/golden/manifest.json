@@ -1,0 +1,252 @@
+[
+  {
+    "role": "anonymous",
+    "path": "/",
+    "file": "anonymous-index.html"
+  },
+  {
+    "role": "anonymous",
+    "path": "/login",
+    "file": "anonymous-login.html"
+  },
+  {
+    "role": "anonymous",
+    "path": "/signup",
+    "file": "anonymous-signup.html"
+  },
+  {
+    "role": "anonymous",
+    "path": "/doctors",
+    "file": "anonymous-doctor.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/",
+    "file": "doctor-index.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/login",
+    "file": "doctor-login.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/signup",
+    "file": "doctor-signup.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/doctors",
+    "file": "doctor-doctor.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/patients",
+    "file": "doctor-patient.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/bookings",
+    "file": "doctor-booking.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/edit/1",
+    "file": "doctor-edit.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/details",
+    "file": "doctor-trigers.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/beds",
+    "file": "doctor-beds.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/beds/add",
+    "file": "doctor-add_bed.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/admissions",
+    "file": "doctor-admissions.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/admissions/add",
+    "file": "doctor-add_admission.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/medicines",
+    "file": "doctor-medicines.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/medicines/add",
+    "file": "doctor-add_medicine.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/prescriptions",
+    "file": "doctor-prescriptions.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/prescriptions/add",
+    "file": "doctor-add_prescription.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/labtests",
+    "file": "doctor-lab_tests.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/labtests/add",
+    "file": "doctor-add_lab_test.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/labreports",
+    "file": "doctor-lab_reports.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/labreports/add",
+    "file": "doctor-add_lab_report.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/bills",
+    "file": "doctor-bills.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/bills/add",
+    "file": "doctor-add_bill.html"
+  },
+  {
+    "role": "doctor",
+    "path": "/bills/view/1",
+    "file": "doctor-view_bill.html"
+  },
+  {
+    "role": "patient",
+    "path": "/",
+    "file": "patient-index.html"
+  },
+  {
+    "role": "patient",
+    "path": "/login",
+    "file": "patient-login.html"
+  },
+  {
+    "role": "patient",
+    "path": "/signup",
+    "file": "patient-signup.html"
+  },
+  {
+    "role": "patient",
+    "path": "/doctors",
+    "file": "patient-doctor.html"
+  },
+  {
+    "role": "patient",
+    "path": "/patients",
+    "file": "patient-patient.html"
+  },
+  {
+    "role": "patient",
+    "path": "/bookings",
+    "file": "patient-booking.html"
+  },
+  {
+    "role": "patient",
+    "path": "/edit/1",
+    "file": "patient-edit.html"
+  },
+  {
+    "role": "patient",
+    "path": "/details",
+    "file": "patient-trigers.html"
+  },
+  {
+    "role": "patient",
+    "path": "/beds",
+    "file": "patient-beds.html"
+  },
+  {
+    "role": "patient",
+    "path": "/beds/add",
+    "file": "patient-add_bed.html"
+  },
+  {
+    "role": "patient",
+    "path": "/admissions",
+    "file": "patient-admissions.html"
+  },
+  {
+    "role": "patient",
+    "path": "/admissions/add",
+    "file": "patient-add_admission.html"
+  },
+  {
+    "role": "patient",
+    "path": "/medicines",
+    "file": "patient-medicines.html"
+  },
+  {
+    "role": "patient",
+    "path": "/medicines/add",
+    "file": "patient-add_medicine.html"
+  },
+  {
+    "role": "patient",
+    "path": "/prescriptions",
+    "file": "patient-prescriptions.html"
+  },
+  {
+    "role": "patient",
+    "path": "/prescriptions/add",
+    "file": "patient-add_prescription.html"
+  },
+  {
+    "role": "patient",
+    "path": "/labtests",
+    "file": "patient-lab_tests.html"
+  },
+  {
+    "role": "patient",
+    "path": "/labtests/add",
+    "file": "patient-add_lab_test.html"
+  },
+  {
+    "role": "patient",
+    "path": "/labreports",
+    "file": "patient-lab_reports.html"
+  },
+  {
+    "role": "patient",
+    "path": "/labreports/add",
+    "file": "patient-add_lab_report.html"
+  },
+  {
+    "role": "patient",
+    "path": "/bills",
+    "file": "patient-bills.html"
+  },
+  {
+    "role": "patient",
+    "path": "/bills/add",
+    "file": "patient-add_bill.html"
+  },
+  {
+    "role": "patient",
+    "path": "/bills/view/1",
+    "file": "patient-view_bill.html"
+  }
+]

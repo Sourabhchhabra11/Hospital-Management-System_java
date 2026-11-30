@@ -1,0 +1,43 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: page('Beds', ~{::content})}">
+<th:block th:fragment="content">
+<div class="container mt-4">
+
+<th:block th:if="${!#lists.isEmpty(messages)}"><th:block th:each="flash, flashStat : ${messages}">
+<div th:class="|alert alert-${flash.category} alert-dismissible fade show|" role="alert">
+  <th:block th:text="${flash.message}"></th:block>
+  <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+</div>
+</th:block></th:block>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Bed Management</h3>
+  <a href="/beds/add" class="btn btn-dark">+ Add Bed</a>
+</div>
+<table class="table table-bordered table-hover">
+  <thead class="thead-dark">
+    <tr><th>ID</th><th>Ward</th><th>Room No</th><th>Bed Type</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+  <th:block th:each="bed, bedStat : ${beds}">
+  <tr>
+    <td><th:block th:text="${bed.bed_id}"></th:block></td>
+    <td><th:block th:text="${bed.ward_name}"></th:block></td>
+    <td><th:block th:text="${bed.room_no}"></th:block></td>
+    <td><th:block th:text="${bed.bed_type}"></th:block></td>
+    <td>
+      <th:block th:if="${bed.is_occupied}">
+        <span class="badge badge-danger">Occupied</span>
+      </th:block><th:block th:if="${!((bed.is_occupied))}">
+        <span class="badge badge-success">Available</span>
+      </th:block>
+    </td>
+  </tr>
+  </th:block><th:block th:if="${#lists.isEmpty(beds)}">
+  <tr><td colspan="5" class="text-center text-muted">No beds added yet.</td></tr>
+  </th:block>
+  </tbody>
+</table>
+</div>
+</th:block>
+</html>

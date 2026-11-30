@@ -1,0 +1,38 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: page('Lab Tests', ~{::content})}">
+<th:block th:fragment="content">
+<div class="container mt-4">
+
+<th:block th:if="${!#lists.isEmpty(messages)}"><th:block th:each="flash, flashStat : ${messages}">
+<div th:class="|alert alert-${flash.category} alert-dismissible fade show|" role="alert">
+  <th:block th:text="${flash.message}"></th:block>
+  <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+</div>
+</th:block></th:block>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Lab Tests</h3>
+  <th:block th:if="${current_user.usertype == &#x27;Doctor&#x27;}">
+  <a href="/labtests/add" class="btn btn-dark">+ Add Test</a>
+  </th:block>
+</div>
+<table class="table table-bordered table-hover">
+  <thead class="thead-dark">
+    <tr><th>ID</th><th>Test Name</th><th>Normal Range</th><th>Price (₹)</th></tr>
+  </thead>
+  <tbody>
+  <th:block th:each="t, tStat : ${tests}">
+  <tr>
+    <td><th:block th:text="${t.test_id}"></th:block></td>
+    <td><th:block th:text="${t.test_name}"></th:block></td>
+    <td><th:block th:text="${t.normal_range}"></th:block></td>
+    <td><th:block th:text="${t.price}"></th:block></td>
+  </tr>
+  </th:block><th:block th:if="${#lists.isEmpty(tests)}">
+  <tr><td colspan="4" class="text-center text-muted">No lab tests defined yet.</td></tr>
+  </th:block>
+  </tbody>
+</table>
+</div>
+</th:block>
+</html>

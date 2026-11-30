@@ -1,0 +1,240 @@
+[
+  {
+    "path": "/",
+    "methods": [
+      "GET"
+    ],
+    "function": "index",
+    "protected": false
+  },
+  {
+    "path": "/doctors",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "function": "doctors",
+    "protected": false
+  },
+  {
+    "path": "/patients",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "function": "patient",
+    "protected": true
+  },
+  {
+    "path": "/bookings",
+    "methods": [
+      "GET"
+    ],
+    "function": "bookings",
+    "protected": true
+  },
+  {
+    "path": "/edit/{pid}",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "function": "edit",
+    "protected": true
+  },
+  {
+    "path": "/delete/{pid}",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "function": "delete",
+    "protected": true
+  },
+  {
+    "path": "/signup",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "function": "signup",
+    "protected": false
+  },
+  {
+    "path": "/login",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "function": "login",
+    "protected": false
+  },
+  {
+    "path": "/logout",
+    "methods": [
+      "GET"
+    ],
+    "function": "logout",
+    "protected": true
+  },
+  {
+    "path": "/test",
+    "methods": [
+      "GET"
+    ],
+    "function": "test",
+    "protected": false
+  },
+  {
+    "path": "/details",
+    "methods": [
+      "GET"
+    ],
+    "function": "details",
+    "protected": true
+  },
+  {
+    "path": "/search",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "function": "search",
+    "protected": true
+  },
+  {
+    "path": "/beds",
+    "methods": [
+      "GET"
+    ],
+    "function": "beds",
+    "protected": true
+  },
+  {
+    "path": "/beds/add",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "function": "add_bed",
+    "protected": true
+  },
+  {
+    "path": "/admissions",
+    "methods": [
+      "GET"
+    ],
+    "function": "admissions",
+    "protected": true
+  },
+  {
+    "path": "/admissions/add",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "function": "add_admission",
+    "protected": true
+  },
+  {
+    "path": "/admissions/discharge/{admission_id}",
+    "methods": [
+      "POST"
+    ],
+    "function": "discharge",
+    "protected": true
+  },
+  {
+    "path": "/medicines",
+    "methods": [
+      "GET"
+    ],
+    "function": "medicines",
+    "protected": true
+  },
+  {
+    "path": "/medicines/add",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "function": "add_medicine",
+    "protected": true
+  },
+  {
+    "path": "/prescriptions",
+    "methods": [
+      "GET"
+    ],
+    "function": "prescriptions",
+    "protected": true
+  },
+  {
+    "path": "/prescriptions/add",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "function": "add_prescription",
+    "protected": true
+  },
+  {
+    "path": "/labtests",
+    "methods": [
+      "GET"
+    ],
+    "function": "lab_tests",
+    "protected": true
+  },
+  {
+    "path": "/labtests/add",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "function": "add_lab_test",
+    "protected": true
+  },
+  {
+    "path": "/labreports",
+    "methods": [
+      "GET"
+    ],
+    "function": "lab_reports",
+    "protected": true
+  },
+  {
+    "path": "/labreports/add",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "function": "add_lab_report",
+    "protected": true
+  },
+  {
+    "path": "/bills",
+    "methods": [
+      "GET"
+    ],
+    "function": "bills",
+    "protected": true
+  },
+  {
+    "path": "/bills/add",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "function": "add_bill",
+    "protected": true
+  },
+  {
+    "path": "/bills/view/{bill_id}",
+    "methods": [
+      "GET"
+    ],
+    "function": "view_bill",
+    "protected": true
+  }
+]

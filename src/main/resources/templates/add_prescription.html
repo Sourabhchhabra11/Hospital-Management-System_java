@@ -1,0 +1,149 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: page('Add Prescription', ~{::content})}">
+<th:block th:fragment="content">
+<div class="container mt-4">
+
+<th:block th:if="${!#lists.isEmpty(messages)}"><th:block th:each="flash, flashStat : ${messages}">
+<div th:class="|alert alert-${flash.category} alert-dismissible fade show|" role="alert">
+  <th:block th:text="${flash.message}"></th:block>
+  <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+</div>
+</th:block></th:block>
+
+<div class="row">
+<div class="col-md-1"></div>
+<div class="col-md-10">
+<h4 class="text-center text-white bg-dark p-2">Add Prescription</h4><br>
+<form action="/prescriptions/add" method="POST" class="jumbotron">
+
+  <!-- Patient -->
+  <div class="form-group">
+    <label>Patient</label>
+    <select name="patient_id" class="form-control" required>
+      <option value="">-- Select Patient --</option>
+      <th:block th:each="p, pStat : ${patients}">
+      <option th:value="${p.pid}"><th:block th:text="${p.name}"></th:block> (<th:block th:text="${p.email}"></th:block>)</option>
+      </th:block>
+    </select>
+  </div>
+
+  <!-- Doctor -->
+  <div class="form-group">
+    <label>Doctor</label>
+    <select name="doctor_id" class="form-control" required>
+      <option value="">-- Select Doctor --</option>
+      <th:block th:each="d, dStat : ${doctors}">
+      <option th:value="${d.did}">Dr. <th:block th:text="${d.doctorname}"></th:block> — <th:block th:text="${d.dept}"></th:block></option>
+      </th:block>
+    </select>
+  </div>
+
+  <!-- Medicines Section -->
+  <hr>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <label class="mb-0"><strong>💊 Medicines</strong></label>
+    <button type="button" class="btn btn-success btn-sm" onclick="addMedicineRow()">
+      + Add Medicine
+    </button>
+  </div>
+
+  <table class="table table-bordered" id="medicine-table">
+    <thead class="thead-dark">
+      <tr>
+        <th>#</th>
+        <th>Medicine</th>
+        <th>Dosage</th>
+        <th>Duration</th>
+        <th>Remove</th>
+      </tr>
+    </thead>
+    <tbody id="medicine-rows">
+      <!-- Row 1 — always present, cannot be removed -->
+      <tr id="row-1">
+        <td>1</td>
+        <td>
+          <select name="med_id[]" class="form-control" required>
+            <option value="">-- Select Medicine --</option>
+            <th:block th:each="m, mStat : ${medicines}">
+            <option th:value="${m.med_id}"><th:block th:text="${m.name}"></th:block> (<th:block th:text="${m.category}"></th:block>)</option>
+            </th:block>
+          </select>
+        </td>
+        <td>
+          <input type="text" name="dosage[]" class="form-control"
+                 placeholder="e.g. 1 tablet BD" required>
+        </td>
+        <td>
+          <input type="text" name="duration[]" class="form-control"
+                 placeholder="e.g. 5 days" required>
+        </td>
+        <td class="text-center text-muted">—</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+  <button type="submit" class="btn btn-dark btn-block">💾 Save Prescription</button>
+  <a href="/prescriptions" class="btn btn-secondary btn-block mt-2">Cancel</a>
+
+</form>
+</div>
+<div class="col-md-1"></div>
+</div>
+</div>
+
+<script th:inline="javascript">
+  let rowCount = 1;
+
+  const medicineOptions = /*[[${medicineOptionsHtml}]]*/ "";
+
+  function addMedicineRow() {
+    rowCount++;
+    const tbody = document.getElementById('medicine-rows');
+    const tr = document.createElement('tr');
+    tr.id = `row-${rowCount}`;
+    tr.innerHTML = `
+      <td>${rowCount}</td>
+      <td>
+        <select name="med_id[]" class="form-control" required>
+          ${medicineOptions}
+        </select>
+      </td>
+      <td>
+        <input type="text" name="dosage[]" class="form-control"
+               placeholder="e.g. 1 tablet BD" required>
+      </td>
+      <td>
+        <input type="text" name="duration[]" class="form-control"
+               placeholder="e.g. 5 days" required>
+      </td>
+      <td class="text-center">
+        <button type="button" class="btn btn-danger btn-sm"
+                onclick="removeRow(${rowCount})">✕</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+    updateRowNumbers();
+  }
+
+  function removeRow(id) {
+    const rows = document.querySelectorAll('#medicine-rows tr');
+    if (rows.length === 1) {
+      alert('At least one medicine is required.');
+      return;
+    }
+    const row = document.getElementById(`row-${id}`);
+    if (row) row.remove();
+    updateRowNumbers();
+  }
+
+  function updateRowNumbers() {
+    const rows = document.querySelectorAll('#medicine-rows tr');
+    rows.forEach((row, index) => {
+      row.querySelector('td:first-child').textContent = index + 1;
+    });
+  }
+</script>
+
+</th:block>
+</html>

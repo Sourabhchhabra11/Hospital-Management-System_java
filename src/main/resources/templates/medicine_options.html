@@ -1,0 +1,6 @@
+
+    <option value="">-- Select Medicine --</option>
+    <th:block th:each="m, mStat : ${medicines}">
+    <option th:value="${m.med_id}"><th:block th:text="${m.name}"></th:block> (<th:block th:text="${m.category}"></th:block>)</option>
+    </th:block>
+  

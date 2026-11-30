@@ -1,0 +1,81 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: page('Prescriptions', ~{::content})}">
+<th:block th:fragment="content">
+<div class="container mt-4">
+
+<th:block th:if="${!#lists.isEmpty(messages)}"><th:block th:each="flash, flashStat : ${messages}">
+<div th:class="|alert alert-${flash.category} alert-dismissible fade show|" role="alert">
+  <th:block th:text="${flash.message}"></th:block>
+  <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+</div>
+</th:block></th:block>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Prescriptions</h3>
+  <th:block th:if="${current_user.usertype == &#x27;Doctor&#x27;}">
+  <a href="/prescriptions/add" class="btn btn-dark">+ Add Prescription</a>
+  </th:block>
+</div>
+
+<table class="table table-bordered table-hover">
+  <thead class="thead-dark">
+    <tr>
+      <th>ID</th>
+      <th>Patient</th>
+      <th>Doctor</th>
+      <th>Medicine</th>
+      <th>Dosage</th>
+      <th>Duration</th>
+    </tr>
+  </thead>
+  <tbody>
+  <th:block th:if="${!#lists.isEmpty(prescriptions)}">
+
+    
+    
+
+    <th:block th:each="p, pStat : ${prescriptions}">
+
+      <th:block th:if="${@ui.firstPatient(prescriptions, pStat.index)}">
+        
+        
+        
+
+        <tr class="table-secondary">
+          <td><strong><th:block th:text="${p.pres_id}"></th:block></strong></td>
+          <td><strong><th:block th:text="${p.patient.name}"></th:block></strong></td>
+          <td>Dr. <th:block th:text="${p.doctor.doctorname}"></th:block></td>
+          <td>
+            <span class="badge badge-info"><th:block th:text="${p.medicine.name}"></th:block></span>
+          </td>
+          <td><th:block th:text="${p.dosage}"></th:block></td>
+          <td><th:block th:text="${p.duration}"></th:block></td>
+        </tr>
+
+      </th:block><th:block th:if="${!((@ui.firstPatient(prescriptions, pStat.index)))}">
+        
+        <tr>
+          <td class="text-muted">↳</td>
+          <td class="text-muted" colspan="2"></td>
+          <td>
+            <span class="badge badge-info"><th:block th:text="${p.medicine.name}"></th:block></span>
+          </td>
+          <td><th:block th:text="${p.dosage}"></th:block></td>
+          <td><th:block th:text="${p.duration}"></th:block></td>
+        </tr>
+
+      </th:block>
+
+    </th:block>
+
+  </th:block><th:block th:if="${!((!#lists.isEmpty(prescriptions)))}">
+    <tr>
+      <td colspan="6" class="text-center text-muted">No prescriptions found.</td>
+    </tr>
+  </th:block>
+  </tbody>
+</table>
+
+</div>
+</th:block>
+</html>

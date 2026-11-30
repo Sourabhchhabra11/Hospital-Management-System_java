@@ -1,0 +1,100 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: page('Edit Patient BOOKING', ~{::content})}">
+<th:block th:fragment="content">
+
+<div class="row">
+
+<div class="col-md-4">
+</div>
+
+<div class="col-md-4">
+<br>
+
+<h4 class="text-center bg-success text-white">Update Your Slot</h4>
+<br>
+
+
+<form th:action="|/edit/${posts?.pid ?: ''}|" method="post" class="jumbotron">
+
+ 
+
+  <div class="form-group">
+
+    <th:block th:with="legacyInput=${@ui.legacyInput(&#x27;&lt;input type=&quot;email&quot; class=&quot;form-control&quot; id=&quot;email&quot; value=&#x27;,current_user.email,&#x27; name=&quot;email&quot; required&gt;&#x27;)}" th:utext="${legacyInput}"></th:block>
+  
+  </div>
+
+  <div class="form-group">
+  
+    <th:block th:with="legacyInput=${@ui.legacyInput(&#x27;&lt;input type=&quot;text&quot; class=&quot;form-control&quot; id=&quot;name&quot; name=&quot;name&quot; value=&#x27;,posts?.name,&#x27; placeholder=&quot;Full Name&quot; required&gt;&#x27;)}" th:utext="${legacyInput}"></th:block>
+  
+  </div>
+
+ <div class="form-group">
+
+            
+                                      
+<select class="form-control" id="gender" name="gender"  required>
+        <option selected><th:block th:text="${posts?.gender}"></th:block> </option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Others">Others</option>
+ 
+      </select>
+ </div>
+
+ <div class="form-group">
+
+            
+                                      
+<select class="form-control" id="slot" name="slot"  required>
+        <option selected><th:block th:text="${posts?.slot}"></th:block> </option>
+        <option value="morning">Morning</option>
+        <option value="evening">Evening</option>
+        <option value="night">Night</option>
+ 
+      </select>
+ </div>
+
+  <div class="form-group">
+    
+    <th:block th:with="legacyInput=${@ui.legacyInput(&#x27;&lt;input type=&quot;time&quot; class=&quot;form-control&quot; value=&#x27;,@ui.time(posts?.time),&#x27;  name=&quot;time&quot; placeholder=&quot;Time&quot; required&gt;&#x27;)}" th:utext="${legacyInput}"></th:block>
+  
+  </div>
+  <div class="form-group">
+    
+    <th:block th:with="legacyInput=${@ui.legacyInput(&#x27;&lt;input type=&quot;date&quot; class=&quot;form-control&quot; value=&#x27;,posts?.date,&#x27;  name=&quot;date&quot; placeholder=&quot;date&quot; required&gt;&#x27;)}" th:utext="${legacyInput}"></th:block>
+  
+  </div>
+  <div class="form-group">
+    
+    <th:block th:with="legacyInput=${@ui.legacyInput(&#x27;&lt;input type=&quot;text&quot; class=&quot;form-control&quot; value=&#x27;,posts?.disease,&#x27;  id=&quot;disease&quot; name=&quot;disease&quot; placeholder=&quot;Disease&quot; required&gt;&#x27;)}" th:utext="${legacyInput}"></th:block>
+  
+  </div>
+
+  <div class="form-group">
+
+    <th:block th:with="legacyInput=${@ui.legacyInput(&#x27;&lt;input type=&quot;text&quot; class=&quot;form-control&quot; value=&#x27;,posts?.dept,&#x27;  id=&quot;dept&quot; name=&quot;dept&quot; placeholder=&quot;Doctor Dept&quot; required&gt;&#x27;)}" th:utext="${legacyInput}"></th:block>
+  
+  </div>
+
+  <div class="form-group">
+
+    <th:block th:with="legacyInput=${@ui.legacyInput(&#x27;&lt;input type=&quot;number&quot; class=&quot;form-control&quot; value=&#x27;,posts?.number,&#x27;  id=&quot;number&quot; name=&quot;number&quot; placeholder=&quot;Phone Number&quot; required&gt;&#x27;)}" th:utext="${legacyInput}"></th:block>
+  
+  </div>
+
+  
+  <button type="submit" class="btn btn-warning btn-sm btn-block">Update</button>
+</form>
+
+
+
+
+</div>
+<div class="col-md-4"></div>
+</div>
+
+
+</th:block>
+</html>

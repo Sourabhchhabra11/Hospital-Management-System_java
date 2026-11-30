@@ -1,0 +1,61 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: page('Booking', ~{::content})}">
+<th:block th:fragment="content">
+
+<th:block th:if="${!#lists.isEmpty(messages)}">
+<th:block th:each="flash, flashStat : ${messages}">
+
+<div th:class="|alert alert-${flash.category} alert-dismissible fade show|" role="alert">
+    <th:block th:text="${flash.message}"></th:block>
+
+  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+
+
+  </th:block>
+  </th:block>
+  
+<table class="table">
+  <thead class="thead-light">
+    <tr>
+      <th scope="col">PID</th>
+      <th scope="col">EMAIL</th>
+      <th scope="col">NAME</th>
+      <th scope="col">GENDER</th>
+      <th scope="col">SLOT</th>
+      <th scope="col">DISEASE</th>
+      <th scope="col">DATE</th>
+      <th scope="col">TIME</th>
+      <th scope="col">D.DEPARTMENT</th>
+      <th scope="col">PHONE NUMBER</th>
+      <th scope="col">EDIT</th>
+      <th scope="col">DELETE</th>
+
+    </tr>
+  </thead>
+  <tbody>
+  <th:block th:each="post, postStat : ${query}">
+    <tr>
+      <th scope="row"><th:block th:text="${post.pid}"></th:block></th>
+      <td><th:block th:text="${post.email}"></th:block></td>
+      <td><th:block th:text="${post.name}"></th:block></td>
+      <td><th:block th:text="${post.gender}"></th:block></td>
+      <td><th:block th:text="${post.slot}"></th:block></td>
+      <td><th:block th:text="${post.disease}"></th:block></td>
+      <td><th:block th:text="${post.date}"></th:block></td>
+      <td><th:block th:text="${@ui.time(post.time)}"></th:block></td>
+      <td><th:block th:text="${post.dept}"></th:block></td>
+      <td><th:block th:text="${post.number}"></th:block></td>
+    <td><a th:href="|/edit/${post.pid}|"><button class="btn btn-success">Edit </button> </a> </td>
+    <td><a th:href="|/delete/${post.pid}|"><button onclick="return confirm('Are you sure to Delete data');" class="btn btn-success">Delete </button> </a> </td>
+    </tr>
+</th:block>
+  
+  </tbody>
+</table>
+
+
+</th:block>
+</html>

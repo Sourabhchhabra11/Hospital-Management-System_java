@@ -1,0 +1,65 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: page('Doctors', ~{::content})}">
+<th:block th:fragment="content">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-md-4"></div>
+<div class="col-md-4">
+
+<th:block th:if="${!#lists.isEmpty(messages)}">
+<th:block th:each="flash, flashStat : ${messages}">
+
+<div th:class="|alert alert-${flash.category} alert-dismissible fade show|" role="alert">
+    <th:block th:text="${flash.message}"></th:block>
+
+  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+
+
+  </th:block>
+  </th:block>
+  
+<br>
+<h2 class="text-center text-white bg-dark">Doctors Booking</h2>
+
+<br>
+<form action="/doctors" method="post" class="jumbotron">
+
+<div class="form-group">
+
+<th:block th:with="legacyInput=${@ui.legacyInput(&#x27;&lt;input type=&quot;email&quot; class=&quot;form-control&quot; name=&quot;email&quot; value=&#x27;,current_user.email,&#x27;  required&gt;&#x27;)}" th:utext="${legacyInput}"></th:block>
+
+</div>
+
+<div class="form-group">
+
+<input type="text" class="form-control" name="doctorname" placeholder="Doctor Name" required>
+
+</div>
+
+
+<div class="form-group">
+
+<input type="text" class="form-control" name="dept" placeholder="Doctor Department" required>
+
+</div>
+
+
+  <button type="submit" class="btn btn-dark btn-sm btn-block">Book</button>
+
+</form>
+
+</div>
+<div class="col-md-4"></div>
+
+</div>
+
+</div>
+
+</th:block>
+</html>

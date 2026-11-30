@@ -1,0 +1,33 @@
+{
+  "timestamp": 1796056789,
+  "secret": "hmsprojects",
+  "vectors": [
+    {
+      "cookie": "e30.aw2m1Q.BmFJa48GMstu34i7uwBxrnoMMqA",
+      "session": {}
+    },
+    {
+      "cookie": "eyJfZnJlc2giOnRydWUsIl9pZCI6ImV4aXN0aW5nLWZpbmdlcnByaW50IiwiX3VzZXJfaWQiOiIxIn0.aw2m1Q.rakG-xNfd3EFGXH6JwUlhZzCR1I",
+      "session": {
+        "_fresh": true,
+        "_id": "existing-fingerprint",
+        "_user_id": "1"
+      }
+    },
+    {
+      "cookie": ".eJztyksKgDAMBNCrhFm7sS5ED-DCK6iUgPGDxYq1goh3t15DusrMm9zQg2E3iUPZ3KAjHMzrYJGgCsNCrVdpoajmk7-cpxm6p0ugvZNdzz1KqPC88WUsf83YdaRdNuFDejrZeKFo0aL9y_C8gJaPNQ.aw2m1Q.n4lH3ZELR-BIc2opnuqpvC3FW3o",
+      "session": {
+        "_flashes": [
+          {
+            " t": [
+              "info",
+              "Flask → Java ✓"
+            ]
+          }
+        ],
+        "_user_id": "2",
+        "payload": "long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value long repeated value "
+      }
+    }
+  ]
+}

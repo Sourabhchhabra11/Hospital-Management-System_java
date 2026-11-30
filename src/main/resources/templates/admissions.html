@@ -1,0 +1,69 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: page('Admissions', ~{::content})}">
+<th:block th:fragment="content">
+<div class="container mt-4">
+
+
+<th:block th:if="${!#lists.isEmpty(messages)}"><th:block th:each="flash, flashStat : ${messages}">
+<div th:class="|alert alert-${flash.category} alert-dismissible fade show|" role="alert">
+  <th:block th:text="${flash.message}"></th:block>
+  <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+</div>
+</th:block></th:block>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Admissions</h3>
+  <a href="/admissions/add" class="btn btn-dark">+ New Admission</a>
+</div>
+
+<table class="table table-bordered table-hover">
+  <thead class="thead-dark">
+    <tr>
+      <th>ID</th>
+      <th>Patient</th>
+      <th>Ward</th>
+      <th>Room</th>
+      <th>Admit Date</th>
+      <th>Discharge Date</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+  <th:block th:each="a, aStat : ${admissions}">
+  <tr>
+    <td><th:block th:text="${a.admission_id}"></th:block></td>
+    <td><th:block th:text="${a.patient.name}"></th:block></td>
+    <td><th:block th:text="${a.bed.ward_name}"></th:block></td>
+    <td><th:block th:text="${a.bed.room_no}"></th:block></td>
+    <td><th:block th:text="${a.admit_date}"></th:block></td>
+    <td><th:block th:text="${a.discharge_date != null ? a.discharge_date : &#x27;—&#x27;}"></th:block></td>
+    <td>
+      <th:block th:if="${a.discharge_date == null}">
+        <span class="badge badge-warning">Under Observation</span>
+        <form th:action="|/admissions/discharge/${a.admission_id}|"
+              method="POST" style="display:inline; margin-left:5px;">
+          <button class="btn btn-sm btn-danger"
+                  onclick="return confirm('Confirm discharge?')">
+            Discharge
+          </button>
+        </form>
+
+      </th:block><th:block th:if="${!((a.discharge_date == null)) and (a.discharge_date &gt; today)}">
+        <span class="badge badge-info">Scheduled Discharge</span>
+
+      </th:block><th:block th:if="${!((a.discharge_date == null) or (a.discharge_date &gt; today))}">
+        <span class="badge badge-success">Discharged</span>
+
+      </th:block>
+    </td>
+  </tr>
+  </th:block><th:block th:if="${#lists.isEmpty(admissions)}">
+  <tr>
+    <td colspan="7" class="text-center text-muted">No admissions yet.</td>
+  </tr>
+  </th:block>
+  </tbody>
+</table>
+</div>
+</th:block>
+</html>

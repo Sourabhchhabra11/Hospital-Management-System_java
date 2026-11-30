@@ -1,0 +1,51 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: page('Generate Bill', ~{::content})}">
+<th:block th:fragment="content">
+<div class="container mt-4">
+
+<th:block th:if="${!#lists.isEmpty(messages)}"><th:block th:each="flash, flashStat : ${messages}">
+<div th:class="|alert alert-${flash.category} alert-dismissible fade show|" role="alert">
+  <th:block th:text="${flash.message}"></th:block>
+  <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+</div>
+</th:block></th:block>
+
+<div class="row">
+<div class="col-md-3"></div>
+<div class="col-md-6">
+<h4 class="text-center text-white bg-dark p-2">Generate Bill</h4><br>
+<form action="/bills/add" method="POST" class="jumbotron">
+  <div class="form-group">
+    <label>Patient</label>
+    <select name="patient_id" class="form-control" required>
+      <option value="">-- Select Patient --</option>
+      <th:block th:each="p, pStat : ${patients}">
+      <option th:value="${p.pid}"><th:block th:text="${p.name}"></th:block> (<th:block th:text="${p.email}"></th:block>)</option>
+      </th:block>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Consultation Fee (₹)</label>
+    <input type="number" step="0.01" name="consult_fee" class="form-control" value="0" min="0">
+  </div>
+  <div class="form-group">
+    <label>Bed Charge (₹)</label>
+    <input type="number" step="0.01" name="bed_charge" class="form-control" value="0" min="0">
+  </div>
+  <div class="form-group">
+    <label>Medicine Charge (₹)</label>
+    <input type="number" step="0.01" name="med_charge" class="form-control" value="0" min="0">
+  </div>
+  <div class="form-group">
+    <label>Lab Charge (₹)</label>
+    <input type="number" step="0.01" name="lab_charge" class="form-control" value="0" min="0">
+  </div>
+  <button type="submit" class="btn btn-dark btn-block">Generate Bill</button>
+  <a href="/bills" class="btn btn-secondary btn-block mt-2">Cancel</a>
+</form>
+</div>
+<div class="col-md-3"></div>
+</div>
+</div>
+</th:block>
+</html>
